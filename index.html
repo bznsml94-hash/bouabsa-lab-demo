@@ -1144,13 +1144,13 @@ const CLINIC = {
     reviews: 'https://www.google.com/maps/search/?api=1&query=LABORATOIRE+D%27ANALYSES+M%C3%89DICALES+BOUABSA+A.M%2C+Fr%C3%A8res+Debbache%2C+Rue+D%2C+Barika%2C+99HH%2BVW',
   },
   // Opening hours — drives the "Open now" badge and the weekly list.
-  // Google Maps lists: open daily, closes 4:30 PM. The OPENING time is not published there:
-  // `open` is an editable placeholder and is hidden while showOpen is false.
+  // Google Maps lists: Saturday – Thursday 7:00 AM – 4:30 PM, Friday closed.
+  // showOpen: true shows "07:00 – 04:30"; set false to show only the closing time.
   // days: 0 = Sunday … 6 = Saturday. Times are 24h in the lab's own time zone.
   hours: {
     tz: 'Africa/Algiers',
-    open: '08:00', close: '16:30', showOpen: false,
-    days: [0, 1, 2, 3, 4, 5, 6], // daily
+    open: '07:00', close: '16:30', showOpen: true,
+    days: [6, 0, 1, 2, 3, 4], // Saturday – Thursday (Friday closed), as listed on Google Maps
   },
 };
 
@@ -1324,8 +1324,8 @@ const I18N = {
       items: [
         { value: '4.9', label: 'تقييم على Google Maps', star: true },
         { value: '29', label: 'مراجعة من المرضى' },
-        { value: '7/7', label: 'مفتوح يومياً' },
-        { value: '4:30', label: 'ساعة الإغلاق اليومية (مساءً)' },
+        { value: '6/7', label: 'أيام عمل في الأسبوع (الجمعة مغلق)' },
+        { value: '7:00', label: 'بداية الاستقبال صباحاً — حتى 4:30 م' },
       ],
     },
     testimonials: {
@@ -1351,7 +1351,7 @@ const I18N = {
       clinicTitle: 'المخبر',
       clinic: ['إرشادات ما قبل التحليل', 'عن المخبر', 'آراء المرضى', 'الموقع'],
       hoursTitle: 'ساعات العمل',
-      hours: ['يومياً', 'حتى 04:30 مساءً'],
+      hours: ['السبت – الخميس', '07:00 ص – 04:30 م', 'الجمعة: مغلق'],
       copyright: '© 2026 مخبر التحاليل الطبية بوعبسة أ.م — بريكة.',
     },
     location: {
@@ -1537,8 +1537,8 @@ const I18N = {
       items: [
         { value: '4.9', label: 'Note sur Google Maps', star: true },
         { value: '29', label: 'Avis de patients' },
-        { value: '7/7', label: 'Ouvert tous les jours' },
-        { value: '16h30', label: 'Heure de fermeture' },
+        { value: '6/7', label: 'Jours d’ouverture (vendredi fermé)' },
+        { value: '7h00', label: 'Ouverture le matin — jusqu’à 16h30' },
       ],
     },
     testimonials: {
@@ -1564,7 +1564,7 @@ const I18N = {
       clinicTitle: 'Le laboratoire',
       clinic: ['Avant le prélèvement', 'Le laboratoire', 'Avis des patients', 'Accès'],
       hoursTitle: 'Horaires',
-      hours: ['Tous les jours', 'Jusqu’à 16h30'],
+      hours: ['Samedi – jeudi', '7h00 – 16h30', 'Vendredi : fermé'],
       copyright: "© 2026 Laboratoire d'Analyses Médicales Bouabsa A.M — Barika.",
     },
     location: {
